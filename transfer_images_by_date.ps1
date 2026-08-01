@@ -49,13 +49,7 @@ switch ($CameraBrand) {
     }
 }
 
-#Write-Host $CameraFolder.SelectedPath $StorageFolder.SelectedPath $FileFormat
-
 #running scrip for copying and creating folder structure
-#Get-ChildItem -Path "$($CameraFolder.SelectedPath)" -Recurse -File -Filter "*.$Fileformat" | ForEach-Object {
-#    exiftool -o . -d "$($StorageFolder.SelectedPath)\$DateDirFormat" "-directory<datetimeoriginal" $_.FullName
-#}
-#modified script to find several file formats
 Get-ChildItem -Path "$($CameraFolder.SelectedPath)\*" -Recurse -File -Include $Fileformat | ForEach-Object {
     exiftool -o . -d "$($StorageFolder.SelectedPath)\$DateDirFormat" "-directory<datetimeoriginal" $_.FullName
 }
